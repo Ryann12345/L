@@ -1,11 +1,9 @@
-export type InvoiceListItemProps = {
-  onClick: (id: string) => void;
+import { IInvoice } from "../../types";
 
-  invoice: {
-    id: string;
-    paymentDue: string;
-    clientName: string;
-    status: string;
-    total: number;
-  };
+export type InvoiceListItemProps = {
+  invoice: IInvoice;
+  isSelected: boolean;
+  showSelection: boolean;
+  onSelect: (id: string) => void;
+  onView: (id: string) => void;
 };

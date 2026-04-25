@@ -2,46 +2,127 @@
 
 .main {
   padding-block: clamp(1rem, -0.7858rem + 8.929vw, 3.5rem);
-
   display: grid;
   gap: clamp(1rem, -0.7858rem + 8.929vw, 3.5rem);
   grid-template-rows: auto minmax(22rem, 1fr);
+  height: 100%;
 }
 
 .toolbar {
   display: grid;
   align-items: center;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto;
   gap: 1.5rem;
+
+  @include min-breakpoint(48rem) {
+    grid-template-columns: 1fr auto auto;
+  }
+}
+
+.toolbar_actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .title {
   font-size: clamp(1.25rem, 0.53445rem + 3.053vw, 2rem);
   font-weight: var(--fw-bold);
   line-height: 1.2;
-
   color: var(--heading-text-color);
-
   transition: color 0.4s ease;
+  margin: 0;
+}
+
+.subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary-color);
+  margin: 0.25rem 0 0 0;
+  transition: color 0.4s ease;
+}
+
+.filter_info {
+  color: hsl(var(--clr-primary-400));
+  margin-left: 0.25rem;
+}
+
+.batch_actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+
+  @include max-breakpoint(32rem) {
+    gap: 0.5rem;
+  }
+}
+
+.selected_count {
+  font-size: 0.875rem;
+  font-weight: var(--fw-medium);
+  color: hsl(var(--clr-primary-400));
+  padding: 0.375rem 0.75rem;
+  background-color: hsla(var(--clr-primary-400), 0.1);
+  border-radius: 9999px;
 }
 
 .circle {
   aspect-ratio: 1;
   height: 100%;
-
   background-color: hsl(var(--clr-neutral-100));
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   border-radius: 100vmax;
 }
 
 .button_text::before {
-  content: "New";
+  content: "新建";
 
   @include min-breakpoint(32rem) {
-    content: "New Invoices";
+    content: "新建发票";
   }
+}
+
+.modal_overlay {
+  position: fixed;
+  inset: 0;
+  background-color: hsla(var(--clr-neutral-900), 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  padding: 1rem;
+}
+
+.modal_content {
+  background-color: var(--container-bg-color);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 28rem;
+  width: 100%;
+  box-shadow: 0 20px 40px hsla(var(--clr-neutral-900), 0.2);
+  transition: background-color 0.4s ease;
+}
+
+.modal_title {
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  color: var(--heading-text-color);
+  margin: 0 0 1rem 0;
+  transition: color 0.4s ease;
+}
+
+.modal_message {
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  margin: 0 0 1.5rem 0;
+  transition: color 0.4s ease;
+}
+
+.modal_actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
