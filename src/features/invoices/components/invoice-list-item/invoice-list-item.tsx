@@ -57,10 +57,10 @@ export const InvoiceListItem = (props: InvoiceListItemProps) => {
       <h2 className={styles.id}>{id}</h2>
 
       <p className={styles.payment_due}>
-        {paymentDue ? `Due ${toPaymentDate(paymentDue)}` : "TBD..."}
+        {paymentDue ? `到期 ${toPaymentDate(paymentDue)}` : "待定"}
       </p>
 
-      <p className={styles.client_name}>{clientName || "TBD..."}</p>
+      <p className={styles.client_name}>{clientName || "待定"}</p>
 
       <p className={styles.total}>{toCurrency(total)}</p>
 

@@ -39,7 +39,7 @@ export const InvoiceDetailDrawer = (props: InvoiceDetailDrawerProps) => {
 
   return (
     <>
-      <Drawer open={open} onOutsideClick={onClose}>
+      <Drawer open={open} onOutsideClick={onClose} position="right">
         <div className={styles.drawer_content}>
           {isLoading ? (
             <div className={styles.loading_container}>
@@ -126,7 +126,7 @@ export const InvoiceDetailDrawer = (props: InvoiceDetailDrawerProps) => {
                       <p className={styles.detail_value}>
                         {invoice.createdAt
                           ? dateFormatter.format(stringToDate(invoice.createdAt))
-                          : "TBD"}
+                          : "待定"}
                       </p>
                     </div>
 
@@ -135,7 +135,7 @@ export const InvoiceDetailDrawer = (props: InvoiceDetailDrawerProps) => {
                       <p className={styles.detail_value}>
                         {invoice.paymentDue
                           ? dateFormatter.format(stringToDate(invoice.paymentDue))
-                          : "TBD"}
+                          : "待定"}
                       </p>
                     </div>
                   </div>

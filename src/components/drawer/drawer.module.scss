@@ -1,15 +1,10 @@
 @use "/sass/abstracts/" as *;
 
 .drawer {
-  --width: 38.5rem;
-
   position: fixed;
   top: var(--header-height);
-  left: calc(var(--width) * -1);
   bottom: 0;
   z-index: var(--z-index-drawer);
-
-  width: 38.5rem;
 
   border-radius: 0 20px 20px 0;
 
@@ -17,18 +12,44 @@
 
   overflow: hidden;
 
-  transition: left 0.4s ease;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -8px 0 32px hsla(var(--clr-neutral-900), 0.15);
 
   @include min-breakpoint(90rem) {
     top: 0;
   }
+
+  &.left {
+    left: 0;
+    transform: translateX(-100%);
+    border-radius: 0 20px 20px 0;
+    box-shadow: 8px 0 32px hsla(var(--clr-neutral-900), 0.15);
+
+    @include min-breakpoint(90rem) {
+      transform: translateX(calc(-100% - 6.4375rem));
+    }
+  }
+
+  &.right {
+    right: 0;
+    transform: translateX(100%);
+    border-radius: 20px 0 0 20px;
+    box-shadow: -8px 0 32px hsla(var(--clr-neutral-900), 0.15);
+  }
 }
 
 .drawer__open {
-  left: 0;
   display: grid;
+}
+
+.drawer__open_left {
+  transform: translateX(0);
 
   @include min-breakpoint(90rem) {
-    left: 6.4375rem;
+    transform: translateX(6.4375rem);
   }
+}
+
+.drawer__open_right {
+  transform: translateX(0);
 }
