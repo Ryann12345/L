@@ -1,19 +1,44 @@
-@use "/sass/abstracts/" as *;
+@use "/sass/abstracts" as *;
 
 .drawer {
+  --drawer-width: 38.5rem;
+
   position: fixed;
   top: var(--header-height);
   bottom: 0;
   z-index: var(--z-index-drawer);
 
-  border-radius: 0 20px 20px 0;
+  width: var(--drawer-width);
+  max-width: 100%;
 
   background-color: var(--page-bg-color);
 
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
 
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: -8px 0 32px hsla(var(--clr-neutral-900), 0.15);
+  border-radius: 0 20px 20px 0;
+
+  box-shadow: 8px 0 32px hsla(var(--clr-neutral-900), 0.15);
+
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.35s,
+    opacity 0.35s;
+
+  @include min-breakpoint(32rem) {
+    --drawer-width: 30rem;
+  }
+
+  @include min-breakpoint(48rem) {
+    --drawer-width: 36rem;
+  }
+
+  @include min-breakpoint(64rem) {
+    --drawer-width: 42rem;
+  }
 
   @include min-breakpoint(90rem) {
     top: 0;
@@ -32,6 +57,7 @@
 
   &.right {
     right: 0;
+    left: auto;
     transform: translateX(100%);
     border-radius: 20px 0 0 20px;
     box-shadow: -8px 0 32px hsla(var(--clr-neutral-900), 0.15);
@@ -39,7 +65,9 @@
 }
 
 .drawer__open {
-  display: grid;
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .drawer__open_left {
