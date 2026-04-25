@@ -243,19 +243,19 @@ export const invoices: IInvoice[] = [
 
 export const paymentOptions = [
   {
-    label: "Net 1 Day",
+    label: "1天内付款",
     value: 1,
   },
   {
-    label: "Net 7 Days",
+    label: "7天内付款",
     value: 7,
   },
   {
-    label: "Net 14 Days",
+    label: "14天内付款",
     value: 14,
   },
   {
-    label: "Net 30 Days",
+    label: "30天内付款",
     value: 30,
   },
 ];

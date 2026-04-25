@@ -1,20 +1,44 @@
+@use "/sass/abstracts/" as *;
+
 .empty_list_message {
-  display: grid;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
-  place-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.illustration {
+  max-height: 12rem;
+  opacity: 0.8;
 }
 
 .title {
   font-size: 1.25rem;
   font-weight: var(--fw-bold);
   color: var(--heading-text-color);
+  margin: 0;
+  transition: color 0.4s ease;
 }
 
 .message {
   color: var(--empty-list-message-text-color);
-  width: 25ch;
+  max-width: 32ch;
+  line-height: 1.6;
+  margin: 0;
+  transition: color 0.4s ease;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem;
+}
 
-  span {
-    font-weight: var(--fw-bold);
-  }
+.highlight {
+  font-weight: var(--fw-bold);
+  color: hsl(var(--clr-primary-400));
+}
+
+.clear_btn {
+  margin-left: 0.25rem;
 }

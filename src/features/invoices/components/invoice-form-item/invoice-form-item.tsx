@@ -17,27 +17,27 @@ export const InvoiceFormItem = (props: InvoiceFormItemProps) => {
   return (
     <div className={styles.form_list_item}>
       <TextField
-        label="Item Name"
+        label="商品名称"
         errorMessage={errors?.items?.[index]?.name?.message}
         {...register(`items.${index}.name`)}
       />
       <TextField
-        label="Qty"
+        label="数量"
         errorMessage={errors?.items?.[index]?.quantity?.message}
         {...register(`items.${index}.quantity`, { valueAsNumber: true })}
       />
       <TextField
-        label="Price"
+        label="单价"
         errorMessage={errors?.items?.[index]?.price?.message}
         {...register(`items.${index}.price`, { valueAsNumber: true })}
       />
       <div className={styles.total_container}>
-        <p className={styles.total}>Total</p>
+        <p className={styles.total}>小计</p>
         <span>{currencyFormatter.format(total)}</span>
       </div>
 
       <IconButton
-        aria-label="Delete"
+        aria-label="删除"
         icon={<Icon name="delete" />}
         onClick={() => remove(index)}
       />
