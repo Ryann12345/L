@@ -6,6 +6,7 @@ import styles from "./button.module.scss";
 export const Button = (props: ButtonProps) => {
   const {
     variant = "primary",
+    size = "medium",
     loading,
     icon,
     className,
@@ -18,6 +19,7 @@ export const Button = (props: ButtonProps) => {
       className={clsx(
         styles.button,
         styles[variant],
+        styles[size],
         { [styles.icon]: !!icon },
         { [styles.loading]: loading },
         className

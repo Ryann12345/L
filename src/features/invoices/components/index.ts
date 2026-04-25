@@ -8,3 +8,4 @@ export * from "./status/status";
 export * from "./toggle-switch/toggle-switch";
 export * from "./invoice-table-items/invoice-table-items";
 export * from "./empty-list-message/empty-list-message";
+export * from "./invoice-detail-drawer/invoice-detail-drawer";
