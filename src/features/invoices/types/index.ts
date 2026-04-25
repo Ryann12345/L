@@ -35,3 +35,24 @@ export type FilterOptions = {
   pending: boolean;
   paid: boolean;
 };
+
+export type SortField = "createdAt" | "paymentDue" | "total" | "clientName";
+export type SortOrder = "asc" | "desc";
+
+export interface SortOptions {
+  field: SortField;
+  order: SortOrder;
+}
+
+export interface AmountRange {
+  min?: number;
+  max?: number;
+}
+
+export interface AdvancedFilterOptions extends FilterOptions {
+  search?: string;
+  amountRange?: AmountRange;
+  sort?: SortOptions;
+}
+
+export type BatchAction = "markAsPaid" | "markAsPending" | "delete";

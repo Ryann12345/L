@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "react-query";
-import { FilterOptions, IInvoice } from "../../types";
+import { AdvancedFilterOptions, IInvoice } from "../../types";
 import {
   addInvoice,
   deleteInvoiceById,
@@ -8,7 +8,7 @@ import {
   updateInvoice,
 } from "./invoices";
 
-export const useGetInvoices = (filters: FilterOptions) => {
+export const useGetInvoices = (filters: AdvancedFilterOptions) => {
   const { data, ...rest } = useQuery(["FilteredInvoices", filters], () =>
     getInvoices(filters)
   );

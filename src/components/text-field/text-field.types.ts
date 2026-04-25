@@ -1,4 +1,4 @@
 export type TextFieldProps = {
-  label: string;
+  label?: string;
   errorMessage?: string;
 } & React.ComponentPropsWithoutRef<"input">;

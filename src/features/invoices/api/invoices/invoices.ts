@@ -4,11 +4,11 @@ import {
   getInvoicesFromStorage,
   updateInvoicesInStorage,
 } from "./invoices.utils";
-import { FilterOptions, IInvoice } from "../../types";
+import { AdvancedFilterOptions, IInvoice } from "../../types";
 
 const delay = 200;
 
-export const getInvoices = async (filters: FilterOptions) => {
+export const getInvoices = async (filters: AdvancedFilterOptions) => {
   await new Promise((resolve) => setTimeout(resolve, delay));
 
   const invoices = getInvoicesFromStorage();

@@ -9,10 +9,10 @@ export const InvoiceTableItems = (props: InvoiceTableItemsProps) => {
     <div className={styles.table}>
       <div className={styles.table_header}>
         <div className={styles.table_row}>
-          <p className={styles.header_name}>Item Name</p>
-          <p className={styles.header_qty}>QTY</p>
-          <p className={styles.header_price}>Price</p>
-          <p className={styles.header_total}>Total</p>
+          <p className={styles.header_name}>商品名称</p>
+          <p className={styles.header_qty}>数量</p>
+          <p className={styles.header_price}>单价</p>
+          <p className={styles.header_total}>小计</p>
         </div>
       </div>
       <div className={styles.table_body}>
@@ -33,7 +33,7 @@ export const InvoiceTableItems = (props: InvoiceTableItemsProps) => {
         ))}
       </div>
       <div className={styles.table_footer}>
-        <p>Amount Due</p>
+        <p>应付金额</p>
         <p>{currencyFormatter.format(total)}</p>
       </div>
     </div>

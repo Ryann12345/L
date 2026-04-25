@@ -7,6 +7,22 @@ export const TextField = React.forwardRef<HTMLInputElement, TextFieldProps>(
   (props, ref) => {
     const { label, className, errorMessage, ...restProps } = props;
 
+    if (!label) {
+      return (
+        <input
+          {...restProps}
+          className={clsx(
+            styles.input,
+            {
+              [styles.error]: !!errorMessage,
+            },
+            className
+          )}
+          ref={ref}
+        />
+      );
+    }
+
     return (
       <div className={styles.form_field}>
         <label htmlFor={props.name} className={styles.label}>

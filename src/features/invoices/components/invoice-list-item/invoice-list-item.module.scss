@@ -4,13 +4,12 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   grid-template-rows: auto 31px auto auto;
-  //   grid-template-rows: 1fr 14px 1fr 1fr;
   align-items: center;
 
   background-color: var(--container-bg-color);
 
   border-radius: 8px;
-  border: 1px solid transparent;
+  border: 2px solid transparent;
 
   padding: 1.5rem;
 
@@ -20,18 +19,41 @@
 
   user-select: none;
 
-  transition: border-color 0.4s ease, background-color 0.4s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
+    border-color: hsla(var(--clr-primary-400), 0.3);
+    box-shadow: 0 2px 8px hsla(var(--clr-secondary-900), 0.08);
+  }
+
+  &.selected {
     border-color: hsl(var(--clr-primary-400));
+    background-color: hsla(var(--clr-primary-400), 0.04);
   }
 
   @include min-breakpoint(48rem) {
-    grid-template-columns: 95px 1fr 1fr 1fr auto auto;
+    grid-template-columns: 40px 95px 1fr 1fr 1fr 120px auto auto;
     grid-template-rows: none;
 
     padding-block: 1rem;
   }
+}
+
+.checkbox_container {
+  grid-row: 1;
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+
+  @include min-breakpoint(48rem) {
+    grid-row: initial;
+    grid-column: 1;
+  }
+}
+
+.checkbox {
+  margin: 0;
 }
 
 .id {
@@ -46,16 +68,21 @@
 
     color: hsl(var(--clr-primary-400));
   }
+
+  @include min-breakpoint(48rem) {
+    grid-column: 2;
+  }
 }
 
 .payment_due {
   grid-row: 3;
   grid-column: 1;
   margin-bottom: 0.5rem;
+  color: var(--text-secondary-color);
 
   @include min-breakpoint(48rem) {
     grid-row: initial;
-    grid-column: initial;
+    grid-column: 3;
     margin-bottom: 0;
   }
 }
@@ -72,7 +99,7 @@
 
   @include min-breakpoint(48rem) {
     grid-row: initial;
-    grid-column: initial;
+    grid-column: 4;
     justify-self: start;
   }
 }
@@ -91,10 +118,8 @@
 
   @include min-breakpoint(48rem) {
     grid-row: initial;
-    grid-column: initial;
+    grid-column: 5;
     justify-self: end;
-
-    margin-right: 40px;
   }
 }
 
@@ -106,8 +131,8 @@
 
   @include min-breakpoint(48rem) {
     grid-row: initial;
-    grid-column: initial;
-    margin-right: 20px;
+    grid-column: 6;
+    justify-self: center;
   }
 }
 
@@ -116,5 +141,12 @@
 
   @include min-breakpoint(48rem) {
     display: block;
+    grid-column: 7;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+
+    .invoice_list_item:hover & {
+      opacity: 0.5;
+    }
   }
 }
